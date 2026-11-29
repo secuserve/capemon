@@ -1340,10 +1340,12 @@ void parse_config_line(char* line)
 		}
 		else if (!stricmp(key, "pdf")) {
 			g_config.pdf = value[0] == '1';
-			// The API rate cap is left to the api-rate-cap option: once it disables LdrLoadDll in the reader,
-			// DLLs loaded afterwards (dnsapi for a hovered link) are never hooked.
-			if (g_config.pdf && g_config.first_process)
+			// No API rate cap in the reader: it disables NtCreateFile and LdrLoadDll there, and the cache lookup
+			// Acrobat makes for a hovered link (DnsQuery_A, never on the wire) no longer reaches the log.
+			if (g_config.pdf && g_config.first_process) {
 				DebugOutput("PDF (Adobe) settings enabled.\n");
+				g_config.api_rate_cap = 0;
+			}
 		}
 		else if (!stricmp(key, "api-rate-cap")) {
 			g_config.api_rate_cap = (unsigned int)strtoul(value, NULL, 10);
