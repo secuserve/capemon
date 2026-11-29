@@ -2,7 +2,7 @@ name: MSBuild
 
 on:
   push:
-    branches: [ "construction" ]
+    branches: [ "construction", "construction-*" ]
 
 env:  
   BUILD_CONFIGURATION: Release
