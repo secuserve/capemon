@@ -184,9 +184,8 @@ static int GetMethodNameSlot(dotnet_runtime_t rt, int major, int minor, method_n
 				*abi = METHOD_NAME_ABI_CORE_V3;
 				return 106; // .NET 4.7 - 4.7.2
 			case 8:
-				// Disabled: under clr.dll 4.8.9363 (Windows 11 23H2) the call
-				// at this slot kills the process with 0xc0000409.
-				return -1; // .NET 4.8 - 4.8.1
+				*abi = METHOD_NAME_ABI_CORE_V3;
+				return 113; // .NET 4.8 - 4.8.1
 			default:
 				// clr.dll file-version minors are exactly 0 (4.0-4.5.2), 6, 7
 				// and 8, and 4.8.1 is the final Framework release. Any other
